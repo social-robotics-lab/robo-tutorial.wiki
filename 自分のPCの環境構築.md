@@ -1,0 +1,33 @@
+- Windows Terminal
+  - [公式サイト](https://docs.microsoft.com/ja-jp/windows/terminal/instal)からダウンロード＆インストール
+- Visual Studio Code
+  - [公式サイト](https://code.visualstudio.com/Download)からダウンロード＆インストール
+  - 「エクスプローラーのファイルコンテキストメニューに「Codeで開く」アクションを追加する」にチェックを入れること（ディレクトリの方もチェックを入れること）
+- Python
+  - [公式サイト](https://www.python.org/downloads/)からダウンロード＆インストール
+  - インストール時「Add Python 3.10 to PATH」にチェックを入れること
+- Pythonモジュール
+  - `pip install pydub gtts opencv-python opencv-contrib-python`
+- FFmpeg
+  - [配布サイト](https://www.gyan.dev/ffmpeg/builds/)から`ffmpeg-release-essentials.zip`をダウンロード＆展開
+  - `C:\Tools`というフォルダを作成
+  - `C:\Tools`の直下に展開したものを配置
+  - システム環境変数の設定で`C:\Tools\ffmpeg-5.0-essentials_build\bin`のパスを通す
+- プログラム保存場所
+  - `C:\Users\ユーザ名`の下に`workspace`というフォルダを作成
+  - `C:\Users\ユーザ名\workspace`の下に`tutorial`というフォルダを作成
+  - このチュートリアルで作成するプログラムは`C:\Users\ユーザ名\workspace\tutorial`に保存していく
+  - 自分で作ったプログラムは`C:\Users\ユーザ名\workspace`の下に新しくフォルダを作り、そこに保存していく
+- Microsoft Azureアカウント登録
+  - [公式サイト](https://azure.microsoft.com/ja-jp/free/search/?OCID=AID_SEM_YD7mIQAABceFEUut:20220306131954:s&OCID=AID2200208_SEM_YD7mIQAABceFEUut:20220306131954:s&yclid=YSS.EAIaIQobChMIj5380cmx9gIV3uBMAh2t_wBQEAAYASAAEgKmP_D_BwE&ef_id=YD7mIQAABceFEUut:20220306131954:s&dclid=CjgKEAiA1JGRBhClu5-Q8f_40mgSJADPPD1lllonuaOmWSdsGv2EcadOu_-ePei6vvX6cRjH89t2nvD_BwE)から「無料で始める」をクリック
+  - 同志社の学生メールで登録できる
+- Microsoft Azure の音声サービス
+  - [ポータル](https://portal.azure.com/#home)からCognitive Servicesを選択し、音声サービスを作成
+  - リソースグループは適当？、リージョンはJapan West、価格レベルはFree
+  - 作成できたら、ブックマークしておく（あとでAPIキーをコピーするとき便利なため）
+- Microsoft Azure Python Speech SDK
+  - Visual C++ 再頒布可能パッケージをインストール
+    - [公式サイト](https://docs.microsoft.com/ja-JP/cpp/windows/latest-supported-vc-redist?view=msvc-170&preserve-view=true)から「Visual Studio 2015、2017、2019、および 2022」の「X64」をダウンロード＆インストール
+    - PCを再起動
+  - Pythonモジュールのインストール
+    - `pip install azure-cognitiveservices-speech`
