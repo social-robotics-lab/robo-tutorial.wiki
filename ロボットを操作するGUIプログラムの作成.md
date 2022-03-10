@@ -6,8 +6,40 @@ import PySimpleGUI as sg
 from gtts import gTTS 
 from pydub import AudioSegment
 
-IP = '192.168.11.22'
+IP = '192.168.11.17'
 PORT = 22222
+
+# リセットポーズ用の定数（Sotaの場合）
+home_servo_map = dict(HEAD_R=0, HEAD_P=-5, HEAD_Y=0, BODY_Y=0, 
+                      L_SHOU=-90, L_ELBO=0, R_SHOU=90, R_ELBO=0)
+
+# リセットポーズ用の定数（パペットの場合）
+# home_servo_map = dict(HEAD_R=0, HEAD_P=0, BODY_Y=0, L_ELBO=0, R_ELBO=0)
+
+# ビートジェスチャ用の定数（Sotaの場合）
+end_beat_servo_map = dict(L_SHOU=-90, L_ELBO=0, R_SHOU=90, R_ELBO=0)
+beat_servo_map_list = [
+    dict(R_SHOU=59, R_ELBO=23, L_ELBO=-21, L_SHOU=-63),
+    dict(R_SHOU=32, R_ELBO=84, L_ELBO=-80, L_SHOU=-16),
+    dict(R_SHOU=15, R_ELBO=84, L_ELBO=-76, L_SHOU=-40),
+    dict(R_SHOU=57, R_ELBO=20, L_ELBO=-80, L_SHOU=-46),
+    dict(R_SHOU=29, R_ELBO=92, L_ELBO=-36, L_SHOU=-74),
+    dict(R_SHOU=75, R_ELBO=30, L_ELBO=-31, L_SHOU=-79)
+]
+
+# ビートジェスチャ用の定数（パペットの場合）
+# end_beat_servo_map = dict(HEAD_R=0, HEAD_P=0, BODY_Y=0, L_ELBO=0, R_ELBO=0)
+# beat_servo_map_list = [
+#     dict(HEAD_R=-14, BODY_Y=-1, HEAD_P=-1,  R_ELBO=0,   L_ELBO=-59),
+#     dict(HEAD_R=22,  BODY_Y=-1, HEAD_P=-1,  R_ELBO=54,  L_ELBO=21),
+#     dict(HEAD_R=-1,  BODY_Y=0,  HEAD_P=20,  R_ELBO=54,  L_ELBO=-43),
+#     dict(HEAD_R=-1,  BODY_Y=-1, HEAD_P=-7,  R_ELBO=-35, L_ELBO=39),
+#     dict(HEAD_R=-22, BODY_Y=-1, HEAD_P=-20, R_ELBO=10,  L_ELBO=4),
+#     dict(HEAD_R=6,   BODY_Y=0,  HEAD_P=-20, R_ELBO=-24, L_ELBO=43),
+#     dict(HEAD_R=6,   BODY_Y=-1, HEAD_P=-1,  R_ELBO=40,  L_ELBO=-25),
+#     dict(HEAD_R=6,   BODY_Y=3,  HEAD_P=-1,  R_ELBO=-2,  L_ELBO=1)
+# ]
+
 
 # TTS用の便利関数
 def make_wav(text:str, output_file_path='temp.wav', slow=False) -> int:
@@ -61,23 +93,25 @@ while True:
         _, t = event.split('_')
         print(t)
         d = say_text(IP, PORT, t)
-        beat_motion = op.make_beat_motion(d)
+        beat_motion = op.make_beat_motion(d * 1000, beat_servo_map_list, end_beat_servo_map)
+        print(beat_motion)
         op.play_motion(IP, PORT, beat_motion)
     elif event == 'free_speech':
         d = say_text(IP, PORT, values['free_speech_field'])
-        beat_motion = op.make_beat_motion(d)
+        beat_motion = op.make_beat_motion(d * 1000, beat_servo_map_list, end_beat_servo_map)
         op.play_motion(IP, PORT, beat_motion)
     elif event == 'idle':
         op.play_idle_motion(IP, PORT)
     elif event == 'stop':
         op.stop_idle_motion(IP, PORT)
     elif event == 'reset':
-        op.reset_pose(IP, PORT)
+        servo_map = home_servo_map
+        pose = dict(Msec=500, ServoMap=servo_map)
+        op.play_pose(IP, PORT, pose)
     else:
         pass
 
 window.close()
-
 ```
 
 - Sota上でRobotControllerを起動
