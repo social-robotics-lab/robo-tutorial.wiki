@@ -20,3 +20,4 @@
 ***
 ### Tips
 - [[Sotaを有線で固定IPにする]]
+- [[YoloV3 Deepsortを使って人物追跡をする]]
