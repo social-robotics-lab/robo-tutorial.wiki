@@ -42,6 +42,6 @@ CUDA on WSLを利用するので、その設定についても説明する。
 - スタートボタンを押し、xlaunchを起動しておく。
 - WindowsターミナルからUbuntuを起動
   - `cd yolo_deepsort`
-  - `docker run -it --name yolo_deepsort --mount type=bind,source="$(pwd)"/src,target=/tmp --rm --gpus all yolo_deepsort /bin/bash`
+  - `docker run -it --name yolo_deepsort --mount type=bind,source="$(pwd)"/src,target=/tmp --rm --gpus all -p 5000:5000/udp yolo_deepsort /bin/bash`
   - `python sample.py --gpu`
 - 動画が表示されて、人物が認識されていたら成功。
