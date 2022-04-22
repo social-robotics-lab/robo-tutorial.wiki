@@ -40,6 +40,8 @@ CUDA on WSLを利用するので、その設定についても説明する。
 
 ### Docker コンテナの実行方法
 - スタートボタンを押し、xlaunchを起動しておく。
-- `docker run -it --name yolo_deepsort --mount type=bind,source="$(pwd)"/src,target=/tmp --rm --gpus all yolo_deepsort /bin/bash`
-- `python sample.py --gpu`
+- WindowsターミナルからUbuntuを起動
+  - `cd yolo_deepsort`
+  - `docker run -it --name yolo_deepsort --mount type=bind,source="$(pwd)"/src,target=/tmp --rm --gpus all yolo_deepsort /bin/bash`
+  - `python sample.py --gpu`
 - 動画が表示されて、人物が認識されていたら成功。
