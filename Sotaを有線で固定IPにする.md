@@ -1,8 +1,6 @@
 - `/etc/systemd/system` に`fix-lan-ip.service`というファイルを作成する。
-```
-$ vi /etc/systemd/system/fix-lan-ip.service
-```
-- `fix-lan-ip.service`の内容（`10.1.1.10`を固定したいIPにすること）
+  - `vi /etc/systemd/system/fix-lan-ip.service`
+- `fix-lan-ip.service`の内容は下記の通り（`10.1.1.10`を固定したいIPにすること）
 ```
 [Unit]
 Description=Fix USB-to-LAN's ip
@@ -11,10 +9,8 @@ ExecStart=/sbin/ifconfig enp0s17u1u3 10.1.1.100 netmask 255.255.255.0
 [Install]
 WantedBy=multi-user.target
 ```
-- 保存したら、下記コマンドを実行
-```
-$ systemctl enable fix-lan-ip
-```
+- 保存したら、下記コマンドを実行し、サービスを登録する。
+  - `systemctl enable fix-lan-ip`
 - 再起動すると、fix-lan-ipサービスが実行され、有線IPが固定される。
 
 
