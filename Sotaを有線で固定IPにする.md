@@ -1,3 +1,23 @@
+- `/etc/systemd/network`に`usb2lan.network`というファイルを作成する。
+  - `vi /etc/systemd/system/usb2lan.network`
+- `usb2lan.network`の内容は下記の通り
+  - `Address`は固定したいIPアドレス
+  - `Gateway`はゲートウェイのIPアドレス（PCとの1対1通信の場合、相手のPCのIPアドレス）
+    - `Gateway`宛に`ping`が定期的に実行され、接続できなかったらIPアドレスの割り当てが削除されるので、Sotaから接続できるIPアドレスを記載すること。また、受信側がWindowsの場合、ファイアウォールの設定で`ping`を許可しておくこと。
+```
+[Match]
+Name=enp0s17u1u3
+
+[Network]
+Address=10.1.1.100/24
+Gateway=10.1.1.1
+```
+- 保存して再起動
+
+***
+# 以前の方法2（非推奨）
+非推奨の理由はネットワークの設定には`systemd-networkd`を使うのがお作法であるため。
+
 - `/etc/systemd/system` に`fix-lan-ip.service`というファイルを作成する。
   - `vi /etc/systemd/system/fix-lan-ip.service`
 - `fix-lan-ip.service`の内容は下記の通り（`10.1.1.10`を固定したいIPにすること）
