@@ -1,0 +1,5 @@
+- pingとudpのパケットを許可する設定をしておく。
+- Sotaと接続しているネットワークがパブリックかプライベートかを確認し、必要な箇所だけ許可設定すること。
+- 参考Webサイト
+  - [pingの許可](https://atmarkit.itmedia.co.jp/ait/articles/1712/21/news018.html)
+  - [TCP/UDPの特定ポートの許可](https://pc-chain.com/windows10-firewall-port/739/)
