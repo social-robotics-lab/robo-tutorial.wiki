@@ -6,7 +6,7 @@
     - `Gateway`宛に`ping`が定期的に実行され、接続できなかったらIPアドレスの割り当てが削除されるので、Sotaから接続できるIPアドレスを記載すること。また、受信側がWindowsの場合、ファイアウォールの設定で`ping`を許可しておくこと。
 ```
 [Match]
-Name=enp0s17u1u3
+Name=en*
 
 [Network]
 Address=10.1.1.100/24
