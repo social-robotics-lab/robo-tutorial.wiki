@@ -7,7 +7,7 @@
   - [公式サイト](https://www.python.org/downloads/)からダウンロード＆インストール
   - インストール時「Add Python 3.10 to PATH」にチェックを入れること
 - Pythonモジュール
-  - `pip install pydub gtts opencv-python opencv-contrib-python`
+  - `pip install pydub gtts opencv-python opencv-contrib-python ffmpeg-python`
 - FFmpeg
   - [配布サイト](https://www.gyan.dev/ffmpeg/builds/)から`ffmpeg-release-essentials.zip`をダウンロード＆展開
   - `C:\Tools`というフォルダを作成
