@@ -27,6 +27,10 @@ RSTPでストリーミングをするためには、ストリーミングサー�
 
 ### UDPで送信
 `ffmpeg -f v4l2 -s 320x240 -thread_queue_size 8192 -i /dev/video0 -c:v libx264 -preset ultrafast -tune zerolatency -f h264 udp://192.168.11.4:5001?pkt_size=1024`
+
+Windowsの場合
+`ffmpeg -re -f dshow -i video="Surface Camera Front" -s 320x240  -r 30 -c:v libx264 -preset ultrafast -tune zerolatency -an -f h264 udp://localhost:5000?pkt_size=1024`
+
 ### UDPで受信
 `ffplay -fflags nobuffer udp://192.168.11.4:5001`
 TCPだと、サーバを起動してから、クライアントを起動するまでの時間差によって、映像の再生にずれ生じる。
