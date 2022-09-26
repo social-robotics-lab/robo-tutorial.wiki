@@ -1,5 +1,5 @@
 - Windows Terminal
-  - [公式サイト](https://docs.microsoft.com/ja-jp/windows/terminal/instal)からダウンロード＆インストール
+  - Microsoft Storeで「Windows terminal」と検索し、インストールする。
 - Visual Studio Code
   - [公式サイト](https://code.visualstudio.com/Download)からダウンロード＆インストール
   - 「エクスプローラーのファイルコンテキストメニューに「Codeで開く」アクションを追加する」にチェックを入れること（ディレクトリの方もチェックを入れること）
