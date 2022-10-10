@@ -6,7 +6,7 @@ import PySimpleGUI as sg
 from gtts import gTTS 
 from pydub import AudioSegment
 
-IP = '192.168.11.17'
+IP = '192.168.11.23'
 PORT = 22222
 
 # リセットポーズ用の定数（Sotaの場合）
@@ -55,11 +55,6 @@ def say_text(ip:str, port:int, text:str) -> int:
 
 # GUI設定
 sg.theme('Black')
-TEXT_DATA = [
-    'こんにちは。ぼくはソータです。',
-    '同志社大学文化情報学部へようこそ。',
-    'これからどうぞ、よろしくお願いします。'
-]
 # Window layout
 layout = []
 
@@ -70,10 +65,21 @@ reset_pose_btn = sg.Button('ポーズリセット', key='reset')
 layout.append([idle_motion_start_btn, motion_stop_btn, reset_pose_btn])
 
 # Speech buttons
-for text in TEXT_DATA:
-    label = sg.Text(text, size=(50, 1))
-    btn = sg.Button('発話', key=f'speak_{text}')
-    layout.append([label, btn])
+text = 'こんにちは。ぼくはソータです。'
+label = sg.Text(text, size=(50, 1))
+btn = sg.Button('発話', key=f'speak_{text}')
+layout.append([label, btn])
+
+text = '同志社大学文化情報学部へようこそ。'
+label = sg.Text(text, size=(50, 1))
+btn = sg.Button('発話', key=f'speak_{text}')
+layout.append([label, btn])
+
+text ='これからどうぞ、よろしくお願いします。'
+label = sg.Text(text, size=(50, 1))
+btn = sg.Button('発話', key=f'speak_{text}')
+layout.append([label, btn])
+
 
 # Text field
 free_speech_field = sg.InputText(key='free_speech_field', size=(50, 1))
