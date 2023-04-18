@@ -34,7 +34,7 @@
 
 ## Macの場合
 - Mac App Store から Xcode をインストール（Xcodeはインストールに20～30分かかる。ひたすら待つ）
-- terminal.app を起動し、その上で `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)` を実行して homebrew をインストール
+- terminal.app を起動し、その上で `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` を実行して homebrew をインストール
 - 同じく terminal 上で `brew install python@3.10` で python3.10 がインストールされる
 - 同じく terminal 上で `brew install ffmpeg` で ffmpeg をインストール
 - あとは python の各モジュールをインストール（`pip3 install`とすること）
