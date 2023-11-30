@@ -1,4 +1,3 @@
-# このWikiに書かれている内容は古いので、最新のコードはリポジトリの[README](https://github.com/social-robotics-lab/robo-tutorial)から探してください。(2023/11/28)
 
 ### 開発環境
 - [[自分のPCの環境構築]]
