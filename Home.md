@@ -21,6 +21,7 @@
 
 ### 第4回
 - [[ロボットと会話するサンプルプログラムの作成・実行]]
+- [会話プログラムに関する課題](https://github.com/social-robotics-lab/robo-tutorial/blob/main/tutorial_03/assignment.md)
 
 ***
 ## 旧ページ
